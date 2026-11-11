@@ -1,4 +1,21 @@
-# TechMatch-AI
+<div align="center">
+
+# 🤖 TechMatch-AI
+
+### AI-Powered Resume Intelligence & Job Matching
+
+[![Backend Tests](https://github.com/manvendrasingh19/TechMatch-AI/actions/workflows/backend-tests.yml/badge.svg)](https://github.com/manvendrasingh19/TechMatch-AI/actions/workflows/backend-tests.yml)
+[![Python](https://img.shields.io/badge/Python-Backend-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-Frontend-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-Build%20Tool-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+
+**Turn a resume into a smarter job search.**  
+Analyze skills, compare opportunities, and rank relevant roles with semantic matching.
+
+[Explore Source Code](https://github.com/manvendrasingh19/TechMatch-AI) · [Report an Issue](https://github.com/manvendrasingh19/TechMatch-AI/issues)
+
+</div>
 
 [![Backend Tests](https://github.com/manvendrasingh19/TechMatch-AI/actions/workflows/backend-tests.yml/badge.svg)](https://github.com/manvendrasingh19/TechMatch-AI/actions/workflows/backend-tests.yml)
 
@@ -7,6 +24,20 @@
 TechMatch-AI is a web application designed to help technology job seekers analyze their resumes, discover relevant job opportunities, and identify skills that match their career interests.
 
 The platform combines resume text extraction, semantic similarity, skill matching, and job listings from multiple sources to provide relevant job recommendations.
+
+## 📚 Contents
+
+- [Features](#features)
+- [Application Screenshots](#application-screenshots)
+- [Technology Stack](#technology-stack)
+- [How Job Matching Works](#how-job-matching-works)
+- [Project Structure](#project-structure)
+- [Installation and Setup](#installation-and-setup)
+- [API Endpoints](#api-endpoints)
+- [Database and Security](#database)
+- [Future Improvements](#future-improvements)
+
+---
 
 ## Features
 
