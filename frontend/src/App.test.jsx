@@ -120,10 +120,10 @@ describe('TechMatch AI App', () => {
 
 
     await user.click(screen.getByRole('tab', { name: 'Create Account' }))
-    await user.click(screen.getByRole('button', { name: 'Login' }))
+    await user.click(screen.getByRole('tab', { name: 'Login' }))
 
     expect(
-      screen.getByRole('heading', { name: 'Welcome to TechMatch AI' })
+      screen.getByRole('heading', { name: /Welcome back to TechMatch AI/i })
     ).toBeInTheDocument()
 
     expect(
@@ -1714,7 +1714,7 @@ it('registers a new user successfully', async () => {
 
   render(<App />)
 
-  await user.click(screen.getByRole('button', { name: /^register$/i }))
+  await user.click(screen.getByRole('tab', { name: 'Create Account' }))
 
   await user.type(screen.getByPlaceholderText('Enter your full name'), 'New User')
   await user.type(screen.getByPlaceholderText('you@example.com'), 'newuser@example.com')
@@ -1771,7 +1771,7 @@ it('displays an error when user registration fails', async () => {
   render(<App />)
 
   // Switch to registration mode.
-  await user.click(screen.getByRole('button', { name: /^register$/i }))
+  await user.click(screen.getByRole('tab', { name: 'Create Account' }))
 
   // Enter registration details.
   await user.type(screen.getByPlaceholderText('Enter your full name'), 'New User')
@@ -1881,7 +1881,7 @@ it('logs in an existing user successfully', async () => {
   )
 
   // There are two Login buttons: the tab and the form submit button.
-  const loginButtons = screen.getAllByRole('button', { name: /^login$/i })
+  const loginButtons = screen.getByRole('button', { name: /Log In to Dashboard/i })
   await user.click(loginButtons[1])
 
   expect(fetchMock).toHaveBeenCalledWith(
@@ -1935,7 +1935,7 @@ it('displays an error when login fails', async () => {
     'wrongpassword'
   )
 
-  const loginButtons = screen.getAllByRole('button', { name: /^login$/i })
+  const loginButtons = screen.getByRole('button', { name: /Log In to Dashboard/i })
   await user.click(loginButtons[1])
 
   expect(
