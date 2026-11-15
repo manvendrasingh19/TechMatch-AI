@@ -1723,7 +1723,7 @@ it('registers a new user successfully', async () => {
     'password123'
   )
 
-  await user.click(screen.getByRole('button', { name: /create account/i }))
+  await user.click(screen.getByRole('button', { name: /Create My Account/i }))
 
   expect(fetchMock).toHaveBeenCalledWith(
     'http://127.0.0.1:8000/api/auth/register',
@@ -1785,7 +1785,7 @@ it('displays an error when user registration fails', async () => {
   )
 
   // Submit registration.
-  await user.click(screen.getByRole('button', { name: /create account/i }))
+  await user.click(screen.getByRole('button', { name: /Create My Account/i }))
 
   // Verify the backend error is displayed.
   expect(
@@ -1880,9 +1880,7 @@ it('logs in an existing user successfully', async () => {
     'password123'
   )
 
-  // There are two Login buttons: the tab and the form submit button.
-  const loginButtons = screen.getByRole('button', { name: /Log In to Dashboard/i })
-  await user.click(loginButtons[1])
+  await user.click(screen.getByRole('button', { name: /Log In to Dashboard/i }))
 
   expect(fetchMock).toHaveBeenCalledWith(
     'http://127.0.0.1:8000/api/auth/login',
@@ -1935,8 +1933,7 @@ it('displays an error when login fails', async () => {
     'wrongpassword'
   )
 
-  const loginButtons = screen.getByRole('button', { name: /Log In to Dashboard/i })
-  await user.click(loginButtons[1])
+  await user.click(screen.getByRole('button', { name: /Log In to Dashboard/i }))
 
   expect(
     await screen.findByText('Invalid email or password.')
