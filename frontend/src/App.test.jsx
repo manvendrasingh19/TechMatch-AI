@@ -85,15 +85,15 @@ describe('TechMatch AI App', () => {
 
 
     expect(
-      screen.getByRole('heading', { name: 'Welcome to TechMatch AI' })
+      screen.getByRole('heading', { name: /Welcome back to TechMatch AI/i })
     ).toBeInTheDocument()
 
     expect(
-      screen.getByPlaceholderText('Email Address')
+      screen.getByPlaceholderText('you@example.com')
     ).toBeInTheDocument()
 
     expect(
-      screen.getByPlaceholderText('Password (minimum 8 characters)')
+      screen.getByPlaceholderText('At least 8 characters')
     ).toBeInTheDocument()
   })
 
@@ -102,14 +102,14 @@ describe('TechMatch AI App', () => {
 
     render(<App />)
 
-    await user.click(screen.getByRole('button', { name: 'Register' }))
+    await user.click(screen.getByRole('tab', { name: 'Create Account' }))
 
     expect(
-      screen.getByRole('heading', { name: 'Create Your Account' })
+      screen.getByRole('heading', { name: /Create your TechMatch account/i })
     ).toBeInTheDocument()
 
     expect(
-      screen.getByPlaceholderText('Full Name')
+      screen.getByPlaceholderText('Enter your full name')
     ).toBeInTheDocument()
   })
 
@@ -119,7 +119,7 @@ describe('TechMatch AI App', () => {
     render(<App />)
 
 
-    await user.click(screen.getByRole('button', { name: 'Register' }))
+    await user.click(screen.getByRole('tab', { name: 'Create Account' }))
     await user.click(screen.getByRole('button', { name: 'Login' }))
 
     expect(
@@ -127,7 +127,7 @@ describe('TechMatch AI App', () => {
     ).toBeInTheDocument()
 
     expect(
-      screen.queryByPlaceholderText('Full Name')
+      screen.queryByPlaceholderText('Enter your full name')
     ).not.toBeInTheDocument()
   })
     it('rejects unsupported resume file formats', async () => {
@@ -1716,10 +1716,10 @@ it('registers a new user successfully', async () => {
 
   await user.click(screen.getByRole('button', { name: /^register$/i }))
 
-  await user.type(screen.getByPlaceholderText('Full Name'), 'New User')
-  await user.type(screen.getByPlaceholderText('Email Address'), 'newuser@example.com')
+  await user.type(screen.getByPlaceholderText('Enter your full name'), 'New User')
+  await user.type(screen.getByPlaceholderText('you@example.com'), 'newuser@example.com')
   await user.type(
-    screen.getByPlaceholderText('Password (minimum 8 characters)'),
+    screen.getByPlaceholderText('At least 8 characters'),
     'password123'
   )
 
@@ -1774,13 +1774,13 @@ it('displays an error when user registration fails', async () => {
   await user.click(screen.getByRole('button', { name: /^register$/i }))
 
   // Enter registration details.
-  await user.type(screen.getByPlaceholderText('Full Name'), 'New User')
+  await user.type(screen.getByPlaceholderText('Enter your full name'), 'New User')
   await user.type(
-    screen.getByPlaceholderText('Email Address'),
+    screen.getByPlaceholderText('you@example.com'),
     'existing@example.com'
   )
   await user.type(
-    screen.getByPlaceholderText('Password (minimum 8 characters)'),
+    screen.getByPlaceholderText('At least 8 characters'),
     'password123'
   )
 
@@ -1871,12 +1871,12 @@ it('logs in an existing user successfully', async () => {
   render(<App />)
 
   await user.type(
-    screen.getByPlaceholderText('Email Address'),
+    screen.getByPlaceholderText('you@example.com'),
     'existing@example.com'
   )
 
   await user.type(
-    screen.getByPlaceholderText('Password (minimum 8 characters)'),
+    screen.getByPlaceholderText('At least 8 characters'),
     'password123'
   )
 
@@ -1926,12 +1926,12 @@ it('displays an error when login fails', async () => {
   render(<App />)
 
   await user.type(
-    screen.getByPlaceholderText('Email Address'),
+    screen.getByPlaceholderText('you@example.com'),
     'wrong@example.com'
   )
 
   await user.type(
-    screen.getByPlaceholderText('Password (minimum 8 characters)'),
+    screen.getByPlaceholderText('At least 8 characters'),
     'wrongpassword'
   )
 
